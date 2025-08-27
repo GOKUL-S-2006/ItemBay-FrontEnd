@@ -1,0 +1,50 @@
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+  <div class="container-fluid">
+    <!-- Left side -->
+    <a href="lost.html" class="btn btn-outline-danger me-3">Lost Items</a>
+
+    <!-- Center: Normal items / Home -->
+    <a href="index.html" class="btn btn-outline-primary mx-auto">Items for Sale</a>
+
+    <!-- Right side -->
+    <div class="d-flex align-items-center">
+      <a href="post.html" class="btn btn-primary me-3">Sell Item</a>
+
+      <!-- Profile Dropdown -->
+      <div class="dropdown">
+        <img src="https://via.placeholder.com/40" 
+             class="rounded-circle dropdown-toggle" 
+             id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false" 
+             style="cursor:pointer; width:40px; height:40px;">
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+          <li><span class="dropdown-item-text fw-bold" id="profileName">Guest</span></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><button class="dropdown-item text-danger" id="logoutBtn">Logout</button></li>
+          <li><a class="dropdown-item text-primary d-none" id="loginBtn" href="login.html">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<script>
+$(document).ready(function(){
+  const username = localStorage.getItem("username");
+  if(username){
+    $("#profileName").text(username);
+    $("#logoutBtn").show();
+    $("#loginBtn").addClass("d-none");
+  } else {
+    $("#profileName").text("Guest");
+    $("#logoutBtn").hide();
+    $("#loginBtn").removeClass("d-none");
+  }
+
+  $("#logoutBtn").click(function(){
+    localStorage.removeItem("token");
+    localStorage.removeItem("username");
+    window.location.href = "login.html";
+  });
+});
+</script>
